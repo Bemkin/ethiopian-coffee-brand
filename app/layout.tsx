@@ -52,6 +52,14 @@ export const metadata: Metadata = {
     description: 'Experience the birthplace of coffee from the Ethiopian highlands.',
     images: ['/og-image.jpg'],
   },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
   robots: {
     index: true,
     follow: true,
@@ -88,7 +96,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${merriweather.variable} ${poppins.variable} antialiased`}>
-      <body className="bg-[#FAF7F2] antialiased" suppressHydrationWarning>
+      <body className="bg-brand-cream antialiased" suppressHydrationWarning>
         <Preloader />
         <script
           type="application/ld+json"

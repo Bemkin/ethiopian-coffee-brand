@@ -135,7 +135,7 @@ export default function HorizontalSourceScroll() {
       // Dynamic height adjustments above this section can cause ScrollTrigger to misfire on mobile, leaving cards stranded at opacity: 0.
     });
 
-    // iOS Autoplay Hardening (Task 79)
+    // iOS Autoplay Hardening & Lazy Load (Task 79)
     const videos = section.querySelectorAll('video');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -146,7 +146,7 @@ export default function HorizontalSourceScroll() {
           vid.pause();
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05, rootMargin: "100px" });
     
     videos.forEach(v => observer.observe(v));
 
@@ -161,8 +161,8 @@ export default function HorizontalSourceScroll() {
     };
 
     videos.forEach(v => {
-      if (v.readyState >= 3) handleCanPlayThrough(); // HAVE_FUTURE_DATA is enough for a smooth start
-      else v.addEventListener('canplaythrough', handleCanPlayThrough, { once: true });
+      if (v.readyState >= 1) handleCanPlayThrough(); // HAVE_METADATA is sufficient for fast non-blocking load
+      else v.addEventListener('loadedmetadata', handleCanPlayThrough, { once: true });
     });
 
     return () => {
@@ -175,7 +175,7 @@ export default function HorizontalSourceScroll() {
   return (
     <section 
       ref={sectionRef} 
-      className="drag-cursor-zone relative h-auto md:h-screen w-full overflow-hidden bg-[#FAF7F2] text-brand-navy py-20 md:py-0"
+      className="drag-cursor-zone relative h-auto md:h-screen w-full overflow-hidden bg-brand-cream text-brand-navy py-20 md:py-0"
     >
       {/* 1. Cinematic Film Grain Overlay (Task 21) */}
       <div 
@@ -207,7 +207,7 @@ export default function HorizontalSourceScroll() {
         {sourceCards.map((card, index) => (
           <div 
             key={card.id} 
-            className={`source-card relative w-[100vw] md:w-[52vw] h-[60svh] md:h-[65vh] flex-shrink-0 flex flex-col justify-end overflow-hidden group transition-all duration-700 mb-8 md:mb-0 bg-slate-900 ${
+            className={`source-card relative w-screen md:w-[52vw] h-[60svh] md:h-[65vh] shrink-0 flex flex-col justify-end overflow-hidden group transition-all duration-700 mb-8 md:mb-0 bg-slate-900 ${
               hoveredIndex !== null && hoveredIndex !== index 
                 ? 'opacity-30 scale-[0.98]' 
                 : 'opacity-100 scale-100'
@@ -225,14 +225,14 @@ export default function HorizontalSourceScroll() {
               loop
               playsInline
               {...{"webkit-playsinline": "true"}}
-              preload="auto"
+              preload="metadata"
             />
             
             {/* Premium Gradient Scrim for text readability (Task 18) */}
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/20 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-0 bg-linear-to-t from-brand-navy/90 via-brand-navy/20 to-transparent pointer-events-none z-10" />
             
             {/* Card Content (Task 18: z-20) */}
-            <div className="relative z-20 p-8 md:p-12 text-[#FAF7F2]">
+            <div className="relative z-20 p-8 md:p-12 text-brand-cream">
               <h3 className="font-serif text-3xl md:text-5xl mb-4">{card.title}</h3>
               <p className="font-sans text-sm md:text-lg max-w-md font-light tracking-wide opacity-90">
                 {card.description}
@@ -245,7 +245,7 @@ export default function HorizontalSourceScroll() {
       {/* Dynamic Progress Indicator (Task 19) - Hidden on mobile to prevent z-index collision with VideoPortal */}
       <div className="absolute bottom-8 md:bottom-12 left-8 md:left-[10vw] right-8 md:right-[10vw] hidden md:flex items-center gap-6 z-30 pointer-events-none">
         <span className="font-sans text-xs md:text-sm text-brand-navy tracking-[0.2em]">01</span>
-        <div className="h-[1px] flex-1 bg-brand-navy/20 relative overflow-hidden">
+        <div className="h-px flex-1 bg-brand-navy/20 relative overflow-hidden">
           <div className="progress-fill absolute top-0 left-0 h-full bg-brand-navy w-0" />
         </div>
         <span className="font-sans text-xs md:text-sm text-brand-navy tracking-[0.2em]">

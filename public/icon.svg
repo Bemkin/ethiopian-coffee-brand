@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#24140B" />
+      <stop offset="60%" stop-color="#140B05" />
+      <stop offset="100%" stop-color="#0A0502" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE8A6" />
+      <stop offset="30%" stop-color="#E5C158" />
+      <stop offset="70%" stop-color="#C59B27" />
+      <stop offset="100%" stop-color="#8C660D" />
+    </linearGradient>
+    <linearGradient id="roastGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D35400" />
+      <stop offset="50%" stop-color="#E67E22" />
+      <stop offset="100%" stop-color="#F39C12" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="120" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="12" stroke-opacity="0.5" />
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="8 8" opacity="0.3" />
+  <circle cx="256" cy="266" r="150" fill="url(#roastGrad)" opacity="0.18" filter="url(#glow)" />
+
+  <g opacity="0.85">
+    <path d="M 216 120 C 228 95 240 95 248 70" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+    <path d="M 256 110 C 268 85 280 85 288 60" fill="none" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round" />
+    <path d="M 296 120 C 308 95 320 95 328 70" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <g transform="translate(256, 280) rotate(-24) translate(-256, -256)">
+    <path d="M 256 100 C 160 100 112 175 112 260 C 112 345 160 412 256 412 C 242 368 232 312 244 260 C 254 212 270 160 256 100 Z" fill="url(#goldGrad)" />
+    <path d="M 256 100 C 352 100 400 175 400 260 C 400 345 352 412 256 412 C 270 368 280 312 268 260 C 258 212 242 160 256 100 Z" fill="url(#goldGrad)" opacity="0.88" />
+    <path d="M 256 100 C 238 160 260 212 270 260 C 280 312 270 368 256 412" fill="none" stroke="#140B05" stroke-width="22" stroke-linecap="round" />
+  </g>
+</svg>

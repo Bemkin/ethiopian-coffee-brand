@@ -15,7 +15,7 @@ export default function VideoPortal() {
   useEffect(() => {
     if (!containerRef.current || !videoWrapperRef.current || !textRef.current) return;
 
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
     mm.add("(min-width: 768px)", () => {
       // Desktop Setup (Wide Horizontal Portal)
@@ -96,7 +96,7 @@ export default function VideoPortal() {
           vid.pause();
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05, rootMargin: "100px" });
 
     videos.forEach(vid => observer.observe(vid));
 
@@ -111,8 +111,8 @@ export default function VideoPortal() {
     };
 
     videos.forEach(v => {
-      if ((v as HTMLVideoElement).readyState >= 3) handleCanPlayThrough();
-      else v.addEventListener('canplaythrough', handleCanPlayThrough, { once: true });
+      if ((v as HTMLVideoElement).readyState >= 1) handleCanPlayThrough(); // HAVE_METADATA is sufficient
+      else v.addEventListener('loadedmetadata', handleCanPlayThrough, { once: true });
     });
 
     return () => {
@@ -122,18 +122,18 @@ export default function VideoPortal() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative z-50 h-[100svh] md:h-screen w-full bg-[#FAF7F2] flex items-center justify-center overflow-hidden mt-0 md:mt-[15vh]">
+    <section ref={containerRef} className="relative z-50 h-svh md:h-screen w-full bg-brand-cream flex items-center justify-center overflow-hidden mt-0 md:mt-[15vh]">
       
       {/* 1. The Floating Chapter Label */}
       <div className="absolute top-[15vh] w-full text-center z-10 pointer-events-none">
-        <p className="font-sans text-xs md:text-sm tracking-[0.4em] uppercase text-[#003548]/60">
+        <p className="font-sans text-xs md:text-sm tracking-[0.4em] uppercase text-brand-navy/60">
           Chapter 02
         </p>
       </div>
 
       {/* 2. Massive Background Watermark */}
       <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <h2 className="watermark-text font-serif text-[18vw] text-[#003548] opacity-10 tracking-tighter leading-none whitespace-nowrap select-none">
+        <h2 className="watermark-text font-serif text-[18vw] text-brand-navy opacity-10 tracking-tighter leading-none whitespace-nowrap select-none">
           The Alchemy
         </h2>
       </div>
@@ -157,7 +157,7 @@ export default function VideoPortal() {
           poster="/assets/ceremony2-poster.jpg"
           muted loop playsInline
           {...{"webkit-playsinline": "true"}}
-          preload="auto"
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover opacity-60 scale-105 hidden md:block"
         />
 
@@ -167,18 +167,18 @@ export default function VideoPortal() {
           poster="/assets/VID_20260320_205834_999-poster.jpg"
           muted loop playsInline
           {...{"webkit-playsinline": "true"}}
-          preload="auto"
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover opacity-60 scale-105 md:hidden"
         />
         
         {/* Text overlay */}
         <div 
           ref={textRef}
-          className="relative z-30 text-center text-[#FAF7F2] px-4"
+          className="relative z-30 text-center text-brand-cream px-4"
         >
           <h3 className="font-serif text-5xl md:text-7xl lg:text-8xl mb-6 tracking-tight">
             Roasted to<br/>Perfection.</h3>
-          <p className="font-sans text-xs md:text-sm tracking-[0.4em] uppercase text-[#FAF7F2]/80">
+          <p className="font-sans text-xs md:text-sm tracking-[0.4em] uppercase text-brand-cream/80">
             Unlocking the wild matrix
           </p>
         </div>
